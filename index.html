@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CipherCore</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+  <header>
+    <div class="logo-bar">
+      <div class="logo-icon">🔐</div>
+      <h1>CipherCore</h1>
+    </div>
+    <div class="status-bar">
+      <div class="status-item">
+        <span class="dot"></span> SYSTEM ONLINE
+      </div>
+      <div class="status-item">
+        <span class="dot"></span> CIPHER: VIGENÈRE
+      </div>
+      <div class="status-item">
+        <span class="dot red" style="animation-delay:1s"></span> CLIENT-SIDE ONLY
+      </div>
+    </div>
+  </header>
+
+  <div class="mode-toggle">
+    <button class="mode-btn encrypt active" id="encryptTab" onclick="switchMode('encrypt')">
+      ⇒ Encrypt
+    </button>
+    <button class="mode-btn decrypt" id="decryptTab" onclick="switchMode('decrypt')">
+      ⇐ Decrypt
+    </button>
+  </div>
+
+  <!-- ===== INPUT CARD ===== -->
+  <div class="card">
+    <div class="input-row">
+
+      <!-- Message Input -->
+      <div class="input-group">
+        <div class="field-label" id="inputLabel">Input Message</div>
+        <textarea id="inputText" placeholder="Type your message here..."></textarea>
+      </div>
+
+      <!-- Key Input -->
+      <div class="input-group">
+        <div class="field-label orange">Cipher Key</div>
+        <div class="key-wrapper">
+          <input type="text" id="keyInput" placeholder="e.g. NETWORK" />
+          <span class="key-badge">KEY</span>
+        </div>
+        <p style="font-size:0.78rem; color:var(--text-dim); margin-top:4px;">
+          Letters only. Case-insensitive.
+        </p>
+      </div>
+
+    </div>
+
+    <!-- Action Button -->
+    <button class="action-btn encrypt-btn" id="actionBtn" onclick="processInput()">
+      🔒 ENCRYPT MESSAGE
+    </button>
+
+    <!-- Error Message -->
+    <div class="error-msg" id="errorMsg"></div>
+  </div>
+
+  <!-- ===== OUTPUT CARD ===== -->
+  <div class="card output-card">
+    <div class="output-header">
+      <div class="field-label green" style="margin-bottom:0; flex:1;" id="outputLabel">Output</div>
+      <button class="copy-btn" id="copyBtn" onclick="copyOutput()">Copy</button>
+    </div>
+    <div class="output-box" id="outputBox">
+      <span class="output-placeholder">Output will appear here...</span>
+    </div>
+  </div>
+
+  <!-- ===== HOW IT WORKS ===== -->
+  <div class="info-panel">
+    <div class="info-title">How It Works</div>
+    <div class="info-grid">
+      <div class="info-item">
+        <div class="info-item-title">Encryption</div>
+        <p>Each letter in the message is shifted by the corresponding letter of the key. A=0, B=1 … Z=25. Shift = key letter position.</p>
+      </div>
+      <div class="info-item">
+        <div class="info-item-title">Decryption</div>
+        <p>Each encrypted letter is shifted backwards by the key. This reverses the encryption and recovers the original text exactly.</p>
+      </div>
+      <div class="info-item">
+        <div class="info-item-title">Key Cycling</div>
+        <p>The key repeats as needed. Non-alphabet characters (spaces, numbers, symbols) are left unchanged.</p>
+      </div>
+      <div class="info-item">
+        <div class="info-item-title">Example</div>
+        <p>Message: H, Key: N (13) → Encrypted: U. To decrypt: U, Key: N → H restored.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SAMPLE RUN ===== -->
+  <div class="sample-panel">
+    <div class="sample-title">Sample Run</div>
+    <table class="sample-table">
+      <tr>
+        <td>Original Text</td>
+        <td>Hello World 2026!</td>
+      </tr>
+      <tr>
+        <td>Key</td>
+        <td>NETWORK</td>
+      </tr>
+      <tr>
+        <td>Encrypted</td>
+        <td id="sampleEncrypted">—</td>
+      </tr>
+      <tr>
+        <td>Decrypted</td>
+        <td id="sampleDecrypted">—</td>
+      </tr>
+    </table>
+  </div>
+
+  <footer>
+    CipherCore · Vigenère Cipher Implementation · IT Security Studies · 2026
+  </footer>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
